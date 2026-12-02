@@ -1,0 +1,65 @@
+# 1. Pede o nome e a pontuação do jogador usando input()
+nome = input("Digite o nome do jogador: ")
+pontuacao = input("Digite a pontuação do jogador: ")
+
+# 2. Abre o arquivo 'jogadores.txt' no modo 'a' (append)
+arquivo = open("jogadores.txt", "a")
+
+# 3. Salva no arquivo usando write() com concatenação (+)
+# O '\n' serve para pular uma linha para o próximo jogador
+arquivo.write(nome + "," + pontuacao + "\n")
+
+# 4. Fecha o arquivo usando close() como o slide pediu
+arquivo.close()
+
+print("Jogador salvo com sucesso!")
+
+
+
+
+
+
+# 1. Abre o arquivo jogadores.txt para leitura
+arquivo = open("jogadores.txt", "r")
+linhas = arquivo.readlines()
+arquivo.close()
+
+# 2. Inicializa as variáveis para a busca
+maior_pontuacao = 0
+melhor_jogador = ""
+# 3. Avança de 1 em 1 linha
+for linha in linhas:
+    if "," in linha:
+        partes = linha.strip().split(",")
+        nome = partes[0]
+        pts = partes[1]
+
+        if int(pts) > maior_pontuacao:
+            maior_pontuacao = int(pts)
+            melhor_jogador = nome
+
+    
+    # Compara as pontuações diretamente sem precisar de split
+    if int(pts) > maior_pontuacao:
+        maior_pontuacao = int(pts)
+        melhor_jogador = nome
+
+# 4. Exibe o resultado final no terminal
+print(f'Melhor jogador: {melhor_jogador} com {maior_pontuacao} pontos')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+vitin, 100
+
+felipe, 90 
+
+cj,    60 
+
+andre, 80 
+  
+pietro, 95
+
+hugo, 100 
+
+murilo,75 
+
+paola, 30
+
